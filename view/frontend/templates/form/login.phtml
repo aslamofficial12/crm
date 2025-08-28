@@ -1,0 +1,30 @@
+<?php
+/** @var $block \Magento\Customer\Block\Form\Login */
+?>
+<div class="vendor-module-login">
+    <h1><?= __('Customer Login') ?></h1>
+
+    <form action="<?= $block->getPostActionUrl() ?>" method="post" id="login-form">
+        <?= $block->getBlockHtml('formkey') ?>
+        <div class="field email required">
+            <label for="email"><?= __('Email') ?></label>
+            <input name="login[username]" id="email" type="email"
+                   value="<?= $block->escapeHtml($block->getUsername()) ?>" />
+        </div>
+
+        <div class="field password required">
+            <label for="pass"><?= __('Password') ?></label>
+            <input name="login[password]" id="pass" type="password" />
+        </div>
+
+        <!-- Actions: submit button + forgot password link -->
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button type="submit" class="action login primary">
+                    <span><?= __('Sign In') ?></span>
+                </button>
+            </div>
+         
+        </div>
+    </form>
+</div>
